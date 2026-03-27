@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Alumni Networking Platform</title>
+</head>
+
+<body>
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="display:flex; align-items:center; justify-content:space-between; margin-top:60px;">
+
+    <!-- LEFT -->
+    <div style="max-width:50%;">
+        
+        <h1 style="font-size:42px; font-weight:bold;">
+            🎓 Connect. Grow. Succeed.
+        </h1>
+
+        <p style="font-size:18px; color:#555;">
+            Join your alumni network, explore opportunities, and build meaningful connections for your future.
+        </p>
+
+        <br>
+
+        <a href="/register/">
+            <button style="padding:10px 20px; border-radius:20px;">Register</button>
+        </a>
+
+        <a href="/login/">
+            <button style="padding:10px 20px; border-radius:20px; margin-left:10px;">Login</button>
+        </a>
+
+        <a href="/alumni/">
+            <button style="padding:10px 20px; border-radius:20px; margin-left:10px;">Explore</button>
+        </a>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" width="280">
+    </div>
+
+</div>
+
+<!-- FEATURES SECTION -->
+
+<div style="display:flex; justify-content:space-around; margin-top:60px;">
+
+    <div class="card" style="width:25%; text-align:center;">
+        <h3>🤝 Connect</h3>
+        <p>Stay connected with alumni and seniors.</p>
+    </div>
+
+    <div class="card" style="width:25%; text-align:center;">
+        <h3>💼 Opportunities</h3>
+        <p>Find jobs, internships, and mentorship.</p>
+    </div>
+
+    <div class="card" style="width:25%; text-align:center;">
+        <h3>📈 Growth</h3>
+        <p>Grow your career with the right network.</p>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+</body>
+</html>

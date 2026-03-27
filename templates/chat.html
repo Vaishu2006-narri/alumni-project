@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 style="text-align:center; color:#ff4da6;">Chat with {{name}} 💬</h2>
+
+<div id="chatBox" style="
+    max-width:600px;
+    margin:auto;
+    height:400px;
+    overflow-y:auto;
+    padding:10px;
+    background:#f9f9f9;
+    border-radius:10px;
+">
+
+{% for m in messages %}
+
+    {% if m.sender == "You" %}
+        <div style="text-align:right; margin:10px;">
+            <span style="
+    background:#ff4da6;
+    color:white;
+    padding:10px 15px;
+    border-radius:15px;
+    display:inline-block;
+">
+    <div>
+        {{ m.content }}
+
+        <div style="
+            font-size:10px;
+            margin-top:5px;
+            opacity:0.7;
+        ">
+            {{ m.timestamp|date:"H:i" }}
+        </div>
+    </div>
+</span>
+        </div>
+    {% else %}
+        <div style="text-align:left; margin:10px;">
+            <span style="
+    background:#e4e6eb;
+    padding:10px 15px;
+    border-radius:15px;
+    display:inline-block;
+">
+    <div>
+        {{ m.content }}
+
+        <div style="
+            font-size:10px;
+            margin-top:5px;
+            opacity:0.7;
+        ">
+            {{ m.timestamp|date:"H:i" }}
+        </div>
+    </div>
+</span>
+        </div>
+    {% endif %}
+
+{% endfor %}
+
+</div>
+
+<!-- Message Input -->
+<form method="POST" style="
+    max-width:600px;
+    margin:10px auto;
+    display:flex;
+    gap:10px;
+">
+    {% csrf_token %}
+
+    <input type="text" name="message" placeholder="Type a message..."
+        style="
+            flex:1;
+            padding:10px;
+            border-radius:20px;
+            border:1px solid #ddd;
+        ">
+
+    <button type="submit" style="
+        background:#ff4da6;
+        color:white;
+        border:none;
+        padding:10px 15px;
+        border-radius:50%;
+    ">➤</button>
+
+</form>
+
+{% endblock %}
+<script>
+    var chatBox = document.getElementById("chatBox");
+    chatBox.scrollTop = chatBox.scrollHeight;
+</script>

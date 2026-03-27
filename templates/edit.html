@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="display:flex; justify-content:center; margin-top:40px;">
+
+    <div class="card" style="width:400px;">
+
+        <h2 style="text-align:center;">✏ Edit Alumni</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Name:</label><br>
+            <input type="text" name="name" value="{{ alumni.name }}" 
+                   style="width:100%; padding:8px; margin-bottom:10px;"><br>
+
+            <label>Email:</label><br>
+            <input type="email" name="email" value="{{ alumni.email }}" 
+                   style="width:100%; padding:8px; margin-bottom:10px;"><br>
+
+            <label>Graduation Year:</label><br>
+            <input type="number" name="year" value="{{ alumni.graduation_year }}" 
+                   style="width:100%; padding:8px; margin-bottom:10px;"><br>
+
+            <label>Company:</label><br>
+            <input type="text" name="company" value="{{ alumni.company }}" 
+                   style="width:100%; padding:8px; margin-bottom:15px;"><br>
+
+            <button type="submit" style="width:100%;">Update</button>
+
+        </form>
+
+        <br>
+        <a href="/alumni/" style="text-decoration:none;">⬅ Back to Alumni</a>
+
+    </div>
+
+</div>
+
+{% endblock %}

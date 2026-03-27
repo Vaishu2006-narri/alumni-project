@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="display:flex; justify-content:center; margin-top:40px;">
+
+    <div class="card" style="width:400px; text-align:center;">
+
+        {% if alumni.image %}
+            <img src="{{ alumni.image.url }}" width="100" style="border-radius:50%;">
+        {% endif %}
+
+        <h2>{{ alumni.name }}</h2>
+        <p>{{ alumni.email }}</p>
+        <p><b>{{ alumni.company }}</b></p>
+        <p>Year: {{ alumni.graduation_year }}</p>
+
+        <!-- STATUS -->
+        <p>
+        {% if alumni.status == "Working" %}
+            <span style="background:#e3f2fd; padding:5px 10px; border-radius:10px;">💼 Working</span>
+        {% elif alumni.status == "Higher Studies" %}
+            <span style="background:#f3e5f5; padding:5px 10px; border-radius:10px;">🎓 Higher Studies</span>
+        {% elif alumni.status == "Entrepreneur" %}
+            <span style="background:#e8f5e9; padding:5px 10px; border-radius:10px;">🚀 Entrepreneur</span>
+        {% endif %}
+        </p>
+
+        <!-- RESUME -->
+        {% if alumni.resume %}
+            <a href="{{ alumni.resume.url }}" target="_blank">
+                <button>View Resume 📄</button>
+            </a>
+        {% endif %}
+        <hr>
+        <div style="margin-top:20px;">
+    <a href="/chat/{{alumni.name}}/">
+        <button>Chat 💬</button>
+    </a>
+</div>
+{% if request.method == "POST" %}
+    <p style="color:green;">Message sent successfully ✅</p>
+{% endif %}
+
+        <br><br>
+        <a href="/alumni/">⬅ Back</a>
+        
+
+    </div>
+
+</div>
+
+{% endblock %}

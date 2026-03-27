@@ -1,0 +1,33 @@
+<html>
+<head>
+<title>Login</title>
+</head>
+
+<body>
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 style="text-align:center; color:#ff4da6;">Alumni Login</h2>
+<div style="display:flex; justify-content:center; align-items:center; height:80vh;">
+<form method="POST" style="
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    width:300px;
+    ">
+    {% csrf_token %}
+
+    Email: <input type="email" name="email"><br><br>
+    Password: <input type="password" name="password"><br><br>
+
+    <button type="submit">Login</button>
+</form>
+</div>
+{% endblock %}
+
+<br>
+<a href="/">Back to Home</a>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<h2>Working Details 💼</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Company:</label>
+    <input type="text" name="company"><br><br>
+
+    <label>Location:</label>
+    <input type="text" name="location"><br><br>
+
+    <label>Package:</label>
+    <input type="text" name="package"><br><br>
+
+    <label>Offer Letter:</label>
+    <input type="file" name="offer_letter"><br><br>
+
+    <label>ID Proof:</label>
+    <input type="file" name="id_proof"><br><br>
+
+    <button type="submit">Submit</button>
+</form>
